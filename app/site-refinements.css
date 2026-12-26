@@ -1,0 +1,37 @@
+/* Center the FAQ on the homepage and service pages. Questions remain left aligned. */
+.faq-showcase .faq-showcase-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.3rem, 3vw, 2.5rem);
+}
+.faq-showcase .faq-showcase-intro { text-align: center; }
+.faq-showcase .faq-showcase-intro h2,
+.faq-showcase .faq-showcase-intro > p { margin-inline: auto; }
+.faq-showcase .faq { width: min(100%, 52rem); }
+.page-content .faq:not([aria-label]) { width: min(100%, 52rem); max-width: none; margin-inline: auto; }
+.page-content .faq:not([aria-label]) > h2 { text-align: center; margin-bottom: 1.25rem; }
+.faq-showcase .faq details, .lp-faq details { text-align: left; }
+
+/* Explicit foregrounds for text links on light and dark surfaces. */
+.page-content a:not(.button),
+.contact-form a:not(.button),
+.extras-card-copy a,
+.faq details p a,
+.linked a,
+.comparison-panel > p a {
+  color: #a51e26;
+  text-decoration-color: currentColor;
+  -webkit-text-fill-color: currentColor;
+}
+[data-theme="night"] :is(.page-content, .contact-form, .extras-card-copy, .faq, .linked, .comparison-panel) a:not(.button) {
+  color: #ffb2b6;
+}
+.extras-cards [data-card-layout="featured"] a,
+[data-card-layout="featured"] li:first-child .extras-card-copy a { color: #ffd1d3; }
+.button.primary, .floating-contact .floating-phone, .floating-contact .floating-whatsapp { color: #fff; }
+footer a:not(.button), .process-band a:not(.button), .towing-intro a:not(.button) {
+  color: #fff0f1;
+  -webkit-text-fill-color: currentColor;
+}
+a:focus-visible { outline: 2px solid #d72e38; outline-offset: 3px; }
